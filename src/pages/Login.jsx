@@ -1,16 +1,19 @@
 import { App, Button, Form, Input } from "antd";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { ContextGeral } from "../contexts/ProviderGeral";
+import { URL } from "../services";
 
 const Login = () => {
 
     const { notification } = App.useApp();
     const { setToken } = useContext(ContextGeral);
+    const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
     async function logar(dados){
-        const req = await fetch("http://localhost:8000/login",{
+        setLoading(true)
+        const req = await fetch(`${URL}/login`,{
             method: "post",
             headers: {
                 "Content-type": "application/json"
@@ -27,6 +30,7 @@ const Login = () => {
             sessionStorage.setItem("usuario", JSON.stringify(res.usuario));
             navigate("/home");
         }
+        setLoading(false);
     }
 
     return (
@@ -68,7 +72,7 @@ const Login = () => {
                     <Link className="text-center block">
                         Esqueci minha senha
                     </Link>
-                    <Button className="w-full mt-5" type="primary" htmlType="submit" shape="round">Entrar</Button>
+                    <Button loading={loading} className="w-full mt-5" type="primary" htmlType="submit" shape="round">Entrar</Button>
                 </Form>
             </div>
         </div>
